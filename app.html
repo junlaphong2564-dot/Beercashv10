@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>กระเป๋าเงินของฉัน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-body">
+  <header class="app-header">
+    <div class="app-header-top">
+      <div>
+        <h1>กระเป๋าเงินของฉัน 💸</h1>
+        <p class="subtitle">ติดตามรายรับ–รายจ่ายแบบง่าย ๆ</p>
+      </div>
+      <div class="header-right">
+        <div class="chip-day" id="greetingChip">วันนี้</div>
+        <div class="chip-time" id="thaiTimeChip">--:--</div>
+      </div>
+    </div>
+    <div class="header-balance-card">
+      <div class="hb-row">
+        <span>ยอดคงเหลือรวม</span>
+        <strong id="totalBalanceHeader">0</strong>
+      </div>
+      <div class="hb-row-small">
+        <span class="income-label">รายรับ</span>
+        <span id="totalIncomeHeader">0</span>
+        <span class="expense-label">รายจ่าย</span>
+        <span id="totalExpenseHeader">0</span>
+      </div>
+      <div class="time-row">
+        <span>เวลามาตรฐานไทย (อิงตามเครื่อง / Thai Navy Time):</span>
+        <span id="thaiTimeText"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card summary-card">
+      <div class="card-header-row">
+        <h2>สรุปช่วงเวลา</h2>
+        <select id="periodSelect">
+          <option value="today">วันนี้</option>
+          <option value="month" selected>เดือนนี้</option>
+          <option value="all">ทั้งหมด</option>
+        </select>
+      </div>
+      <div class="summary-row">
+        <div class="summary-item income">
+          <span>รายรับ</span>
+          <strong id="totalIncome">0</strong>
+        </div>
+        <div class="summary-item expense">
+          <span>รายจ่าย</span>
+          <strong id="totalExpense">0</strong>
+        </div>
+        <div class="summary-item balance">
+          <span>คงเหลือ</span>
+          <strong id="totalBalance">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <h2>งบประมาณเดือนนี้</h2>
+        <small class="budget-note" id="budgetNote">ยังไม่ตั้งงบ</small>
+      </div>
+      <div class="budget-row">
+        <div class="form-row">
+          <label>งบรายจ่ายเดือนนี้ (บาท)</label>
+          <input type="number" id="budgetInput" placeholder="เช่น 10000" />
+        </div>
+        <button type="button" class="secondary-btn" id="saveBudgetBtn">บันทึกงบ</button>
+      </div>
+      <div class="budget-progress-wrap">
+        <div class="budget-progress-info">
+          <span>ใช้ไปแล้ว: <strong id="budgetUsed">0</strong> / <span id="budgetTotal">0</span> บาท</span>
+          <span id="budgetPercentText">0%</span>
+        </div>
+        <div class="budget-progress-bar">
+          <div id="budgetProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <h2>กราฟรายจ่าย</h2>
+        <span class="badge-count" id="chartMonthLabel">เดือนนี้</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="pieCategoryChart"></canvas>
+      </div>
+      <div class="chart-wrapper chart-wrapper-mini">
+        <canvas id="barMonthChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>เพิ่มรายการใหม่ 💕</h2>
+      <form id="transactionForm">
+        <div class="form-grid">
+          <div class="form-row">
+            <label>วันที่</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="form-row">
+            <label>ประเภทเงิน</label>
+            <select id="typeInput" required>
+              <option value="income">รายรับ</option>
+              <option value="expense" selected>รายจ่าย</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>หมวดหมู่</label>
+          <select id="categoryInput" required>
+            <option value="อาหาร">อาหาร</option>
+            <option value="เดินทาง">เดินทาง</option>
+            <option value="บิล">บิล</option>
+            <option value="ซื้อของ">ซื้อของ</option>
+            <option value="รายได้ประจำ">รายได้ประจำ</option>
+            <option value="รายได้เสริม">รายได้เสริม</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label>จำนวนเงิน</label>
+            <input type="number" id="amountInput" required step="0.01" />
+          </div>
+          <div class="form-row">
+            <label>กระเป๋าเงิน</label>
+            <select id="walletInput">
+              <option value="เงินสด">เงินสด</option>
+              <option value="โอน">โอน</option>
+              <option value="บัตรเครดิต">บัตรเครดิต</option>
+              <option value="e-wallet">e-wallet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>รายละเอียด</label>
+          <input type="text" id="descriptionInput" placeholder="เช่น กาแฟ, ค่าแท็กซี่" />
+        </div>
+
+        <button type="submit" class="primary-btn">บันทึกรายการ</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <h2>รายการล่าสุด</h2>
+        <span class="badge-count" id="countBadge">0 รายการ</span>
+      </div>
+      <ul id="transactionList" class="transaction-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>ข้อมูลเก็บในเครื่องนี้ และส่งสำรองไป Google Sheet ผ่าน Apps Script • เวลาอิงจากระบบ (ใกล้เคียง Thai Navy Time)</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
